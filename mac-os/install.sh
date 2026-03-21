@@ -12,6 +12,7 @@ SCRIPTS=(
 	databases/mariadb/install.sh
 	databases/mysql/install.sh
 	containers/docker/install.sh
+	applications/dbeaver/install.sh
 	applications/openclaw/install.sh
 )
 

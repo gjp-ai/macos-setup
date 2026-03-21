@@ -5,6 +5,7 @@ source "$(dirname "$0")/lib/common.sh"
 
 SCRIPTS=(
 	applications/openclaw/uninstall.sh
+	applications/dbeaver/uninstall.sh
 	containers/docker/uninstall.sh
 	databases/mysql/uninstall.sh
 	databases/mariadb/uninstall.sh

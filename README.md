@@ -31,7 +31,9 @@ mac-os/
 │   └── mysql/           #   MySQL
 ├── containers/          # Container platforms
 │   └── docker/          #   Docker Desktop
+├── environment/         # Environment variable management
 └── applications/        # Desktop applications
+    ├── dbeaver/         #   DBeaver Community
     └── openclaw/        #   OpenClaw
 ```
 
@@ -101,6 +103,14 @@ mac-os/
 | Update | `mac-os/containers/docker/update.sh` |
 | Uninstall | `mac-os/containers/docker/uninstall.sh` |
 
+### DBeaver Community
+
+| Action | Script |
+|---|---|
+| Install | `mac-os/applications/dbeaver/install.sh` |
+| Update | `mac-os/applications/dbeaver/update.sh` |
+| Uninstall | `mac-os/applications/dbeaver/uninstall.sh` |
+
 ### OpenClaw
 
 | Action | Script |
@@ -108,6 +118,14 @@ mac-os/
 | Install | `mac-os/applications/openclaw/install.sh` |
 | Update | `mac-os/applications/openclaw/update.sh` |
 | Uninstall | `mac-os/applications/openclaw/uninstall.sh` |
+
+### Environment Variables
+
+| Action | Script |
+|---|---|
+| Add | `mac-os/environment/add.sh VAR_NAME VAR_VALUE` |
+| View | `mac-os/environment/view.sh [PATTERN]` |
+| Remove | `mac-os/environment/remove.sh VAR_NAME` |
 
 ## Recommended Install Order
 
