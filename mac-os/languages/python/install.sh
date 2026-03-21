@@ -1,23 +1,7 @@
 #!/usr/bin/env bash
+# Install uv (Python package manager) via Homebrew or official installer.
 
-set -euo pipefail
-
-SCRIPT_NAME=$(basename "$0")
-
-log() {
-	printf '[%s] %s\n' "$SCRIPT_NAME" "$1"
-}
-
-fail() {
-	printf '[%s] ERROR: %s\n' "$SCRIPT_NAME" "$1" >&2
-	exit 1
-}
-
-require_macos() {
-	if [[ "$(uname -s)" != "Darwin" ]]; then
-		fail 'This script only supports macOS.'
-	fi
-}
+source "$(dirname "$0")/../../lib/common.sh"
 
 uv_bin_path() {
 	if command -v uv >/dev/null 2>&1; then
@@ -28,16 +12,6 @@ uv_bin_path() {
 		printf '/opt/homebrew/bin/uv\n'
 	elif [[ -x /usr/local/bin/uv ]]; then
 		printf '/usr/local/bin/uv\n'
-	else
-		return 1
-	fi
-}
-
-brew_bin_path() {
-	if [[ -x /opt/homebrew/bin/brew ]]; then
-		printf '/opt/homebrew/bin/brew\n'
-	elif [[ -x /usr/local/bin/brew ]]; then
-		printf '/usr/local/bin/brew\n'
 	else
 		return 1
 	fi

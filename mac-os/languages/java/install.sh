@@ -1,34 +1,9 @@
 #!/usr/bin/env bash
+# Install OpenJDK 21 via Homebrew, register with macOS, and configure JAVA_HOME.
 
-set -euo pipefail
+source "$(dirname "$0")/../../lib/common.sh"
 
-SCRIPT_NAME=$(basename "$0")
 FORMULA_NAME="openjdk@21"
-
-log() {
-	printf '[%s] %s\n' "$SCRIPT_NAME" "$1"
-}
-
-fail() {
-	printf '[%s] ERROR: %s\n' "$SCRIPT_NAME" "$1" >&2
-	exit 1
-}
-
-require_macos() {
-	if [[ "$(uname -s)" != "Darwin" ]]; then
-		fail 'This script only supports macOS.'
-	fi
-}
-
-brew_bin_path() {
-	if [[ -x /opt/homebrew/bin/brew ]]; then
-		printf '/opt/homebrew/bin/brew\n'
-	elif [[ -x /usr/local/bin/brew ]]; then
-		printf '/usr/local/bin/brew\n'
-	else
-		return 1
-	fi
-}
 
 jdk_home_path() {
 	local brew_bin brew_prefix
@@ -117,10 +92,7 @@ verify_jdk() {
 
 main() {
 	require_macos
-
-	if ! brew_bin_path >/dev/null 2>&1; then
-		fail 'Homebrew is required. Run shell-script/1_install_homebrew.sh first.'
-	fi
+	require_homebrew
 
 	if jdk_installed; then
 		log "$FORMULA_NAME already installed"

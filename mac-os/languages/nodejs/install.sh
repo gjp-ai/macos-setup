@@ -1,25 +1,10 @@
 #!/usr/bin/env bash
+# Install nvm (Node Version Manager) and Node.js 24.
 
-set -euo pipefail
+source "$(dirname "$0")/../../lib/common.sh"
 
-SCRIPT_NAME=$(basename "$0")
 NODE_MAJOR="24"
 NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
-
-log() {
-	printf '[%s] %s\n' "$SCRIPT_NAME" "$1"
-}
-
-fail() {
-	printf '[%s] ERROR: %s\n' "$SCRIPT_NAME" "$1" >&2
-	exit 1
-}
-
-require_macos() {
-	if [[ "$(uname -s)" != "Darwin" ]]; then
-		fail 'This script only supports macOS.'
-	fi
-}
 
 # ---------------------------------------------------------------------------
 # nvm helpers

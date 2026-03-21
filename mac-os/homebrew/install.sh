@@ -1,36 +1,10 @@
 #!/usr/bin/env bash
+# Install Homebrew package manager and configure shell environment.
 
-set -euo pipefail
-
-SCRIPT_NAME=$(basename "$0")
-
-log() {
-	printf '[%s] %s\n' "$SCRIPT_NAME" "$1"
-}
-
-fail() {
-	printf '[%s] ERROR: %s\n' "$SCRIPT_NAME" "$1" >&2
-	exit 1
-}
-
-require_macos() {
-	if [[ "$(uname -s)" != "Darwin" ]]; then
-		fail 'This script only supports macOS.'
-	fi
-}
+source "$(dirname "$0")/../lib/common.sh"
 
 clt_installed() {
 	xcode-select -p >/dev/null 2>&1
-}
-
-brew_bin_path() {
-	if [[ -x /opt/homebrew/bin/brew ]]; then
-		printf '/opt/homebrew/bin/brew\n'
-	elif [[ -x /usr/local/bin/brew ]]; then
-		printf '/usr/local/bin/brew\n'
-	else
-		return 1
-	fi
 }
 
 ensure_shellenv() {
@@ -61,7 +35,7 @@ main() {
 	require_macos
 
 	if ! clt_installed; then
-		fail 'Xcode Command Line Tools are required. Run shell-script/0-install_xcode_command_line_tools.sh first.'
+		fail 'Xcode Command Line Tools are required. Run mac-os/xcode-clt/install.sh first.'
 	fi
 
 	if command -v brew >/dev/null 2>&1 || brew_bin=$(brew_bin_path 2>/dev/null); then

@@ -1,35 +1,16 @@
 #!/usr/bin/env bash
+# Install Xcode Command Line Tools via softwareupdate or GUI prompt.
 
-set -euo pipefail
+source "$(dirname "$0")/../lib/common.sh"
 
-SCRIPT_NAME=$(basename "$0")
 PLACEHOLDER_FILE="/tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress"
-
-log() {
-	printf '[%s] %s\n' "$SCRIPT_NAME" "$1"
-}
-
-fail() {
-	printf '[%s] ERROR: %s\n' "$SCRIPT_NAME" "$1" >&2
-	exit 1
-}
 
 cleanup() {
 	rm -f "$PLACEHOLDER_FILE"
 }
 
-require_macos() {
-	if [[ "$(uname -s)" != "Darwin" ]]; then
-		fail 'This script only supports macOS.'
-	fi
-}
-
 clt_installed() {
 	xcode-select -p >/dev/null 2>&1
-}
-
-detect_major_version() {
-	sw_vers -productVersion | awk -F '.' '{print $1}'
 }
 
 find_clt_label() {
@@ -60,10 +41,10 @@ install_with_gui_prompt() {
 }
 
 main() {
-	local major_version
-
 	require_macos
-	major_version=$(detect_major_version)
+
+	local major_version
+	major_version=$(sw_vers -productVersion | awk -F '.' '{print $1}')
 	log "Detected macOS major version: $major_version"
 
 	if clt_installed; then

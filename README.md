@@ -1,4 +1,4 @@
-# macos-setup
+# os-setup
 
 Automated macOS setup scripts for developer tooling.
 
@@ -10,33 +10,122 @@ These scripts are designed for modern macOS releases, including macOS 26.
 - Internet access
 - A user account with `sudo` access
 
+## Folder Structure
+
+Each folder contains `install.sh`, `update.sh`, and `uninstall.sh` scripts.
+
+```
+mac-os/
+├── install.sh           # Install ALL tools at once
+├── update.sh            # Update ALL tools at once
+├── uninstall.sh         # Uninstall ALL tools at once
+├── lib/                 # Shared helper library (common.sh)
+├── xcode-clt/          # Xcode Command Line Tools
+├── homebrew/            # Homebrew package manager
+├── languages/           # Programming languages & runtimes
+│   ├── java/            #   OpenJDK 21
+│   ├── nodejs/          #   nvm + Node.js
+│   └── python/          #   uv + Python
+├── databases/           # Database servers
+│   ├── mariadb/         #   MariaDB
+│   └── mysql/           #   MySQL
+├── containers/          # Container platforms
+│   └── docker/          #   Docker Desktop
+└── applications/        # Desktop applications
+    └── openclaw/        #   OpenClaw
+```
+
 ## Script List
 
-- `shell-script/0-install_xcode_command_line_tools.sh`
-	- Installs Xcode Command Line Tools.
-	- Uses `softwareupdate` when possible and falls back to the GUI installer prompt.
-- `shell-script/1_install_homebrew.sh`
-	- Installs Homebrew and configures shell environment in `~/.zprofile`.
-- `shell-script/install_python_uv.sh`
-	- Installs `uv` using Homebrew when available, otherwise official installer.
-- `shell-script/install_jdk21.sh`
-	- Installs OpenJDK 21 through Homebrew and configures `JAVA_HOME`.
-- `shell-script/install_nvm.sh`
-	- Installs `nvm`, then installs and sets default Node.js major version 24.
-- `shell-script/install_docker_desktop.sh`
-	- Installs Docker Desktop with Homebrew Cask and launches Docker.
+### Xcode Command Line Tools
 
-## Recommended Order
+| Action | Script |
+|---|---|
+| Install | `mac-os/xcode-clt/install.sh` |
+| Update | `mac-os/xcode-clt/update.sh` |
+| Uninstall | `mac-os/xcode-clt/uninstall.sh` |
 
-Run from repository root:
+### Homebrew
+
+| Action | Script |
+|---|---|
+| Install | `mac-os/homebrew/install.sh` |
+| Update | `mac-os/homebrew/update.sh` |
+| Uninstall | `mac-os/homebrew/uninstall.sh` |
+
+### Python (uv)
+
+| Action | Script |
+|---|---|
+| Install | `mac-os/languages/python/install.sh` |
+| Update | `mac-os/languages/python/update.sh` |
+| Uninstall | `mac-os/languages/python/uninstall.sh` |
+
+### Java (OpenJDK 21)
+
+| Action | Script |
+|---|---|
+| Install | `mac-os/languages/java/install.sh` |
+| Update | `mac-os/languages/java/update.sh` |
+| Uninstall | `mac-os/languages/java/uninstall.sh` |
+
+### Node.js (nvm)
+
+| Action | Script |
+|---|---|
+| Install | `mac-os/languages/nodejs/install.sh` |
+| Update | `mac-os/languages/nodejs/update.sh` |
+| Uninstall | `mac-os/languages/nodejs/uninstall.sh` |
+
+### MariaDB
+
+| Action | Script |
+|---|---|
+| Install | `mac-os/databases/mariadb/install.sh` |
+| Update | `mac-os/databases/mariadb/update.sh` |
+| Uninstall | `mac-os/databases/mariadb/uninstall.sh` |
+
+### MySQL
+
+| Action | Script |
+|---|---|
+| Install | `mac-os/databases/mysql/install.sh` |
+| Update | `mac-os/databases/mysql/update.sh` |
+| Uninstall | `mac-os/databases/mysql/uninstall.sh` |
+
+### Docker Desktop
+
+| Action | Script |
+|---|---|
+| Install | `mac-os/containers/docker/install.sh` |
+| Update | `mac-os/containers/docker/update.sh` |
+| Uninstall | `mac-os/containers/docker/uninstall.sh` |
+
+### OpenClaw
+
+| Action | Script |
+|---|---|
+| Install | `mac-os/applications/openclaw/install.sh` |
+| Update | `mac-os/applications/openclaw/update.sh` |
+| Uninstall | `mac-os/applications/openclaw/uninstall.sh` |
+
+## Recommended Install Order
+
+Install everything at once:
 
 ```bash
-./shell-script/0-install_xcode_command_line_tools.sh
-./shell-script/1_install_homebrew.sh
-./shell-script/install_python_uv.sh
-./shell-script/install_jdk21.sh
-./shell-script/install_nvm.sh
-./shell-script/install_docker_desktop.sh
+./mac-os/install.sh
+```
+
+Or run individual scripts from the repository root:
+
+```bash
+./mac-os/xcode-clt/install.sh
+./mac-os/homebrew/install.sh
+./mac-os/languages/python/install.sh
+./mac-os/languages/java/install.sh
+./mac-os/languages/nodejs/install.sh
+./mac-os/containers/docker/install.sh
 ```
 
 ## Quick Verification
